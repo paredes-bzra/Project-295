@@ -12,7 +12,7 @@ export declare type UserModel = z.infer<typeof User>
 let nedb: Datastore<UserModel> | null = null
 
 export function userDb() { if (!nedb) {
-nedb = new Datastore( { filename: './data/user.db',
+filename: (process.env.VERCEL ? '/tmp' : './data') + '/user.db',
 autoload: true
  } )
 }
