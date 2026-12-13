@@ -3,21 +3,26 @@ import { z } from 'zod'
 
 // DB schema / settings
 export const User = z.object({
-_id: z.string().optional(), email: z.string(),
-passwordHash: z.string(), })
+  _id: z.string().optional(),
+  email: z.string(),
+  passwordHash: z.string(),
+})
 
 // Model Type
 export declare type UserModel = z.infer<typeof User>
 
 let nedb: Datastore<UserModel> | null = null
 
-export function userDb() { if (!nedb) {
-filename: (process.env.VERCEL ? '/tmp' : './data') + '/user.db',
-autoload: true
- } )
+export function userDb() {
+  if (!nedb) {
+    nedb = new Datastore( {
+      filename: (process.env.VERCEL ? '/tmp' : './data') + '/user.db',
+      autoload: true
+    } )
+  }
+  return nedb
 }
- return nedb
-}
+
 export async function initializeUserDb() {
-     await userDb().autoloadPromise
+  await userDb().autoloadPromise
 }
