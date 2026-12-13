@@ -14,7 +14,7 @@ export declare type LikesModel = z.infer<typeof Likes>
 let nedb: Datastore<LikesModel> | null = null
 
 export function likesDb() { if (!nedb) {
-    nedb = new Datastore( { filename: './data/likes.db',
+    filename: (process.env.VERCEL ? '/tmp' : './data') + '/likes.db',
     autoload: true
  } )
 }
