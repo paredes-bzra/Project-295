@@ -22,7 +22,7 @@ let nedb: Datastore<NoteModel> | null = null
 export function noteDb() {
   if (!nedb) {
     nedb = new Datastore( {
-      filename: './data/note.db',
+      filename: (process.env.VERCEL ? '/tmp' : './data') + '/note.db',
       autoload: true
     } )
   }
